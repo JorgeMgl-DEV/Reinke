@@ -4,7 +4,7 @@ export const COMPANY = {
   name: 'Reinke Assistência Técnica',
   phoneDisplay: '(35) 3622-4392',
   phoneHref: '+553536224392',
-  email: 'assistenciatecnica1@reinkeat.com.br',
+  email: 'socialsreinke@gmail.com',
   address: 'Rua José Verano da Silva, 101 — Cruzeiro',
   city: 'Itajubá, MG',
   zip: '37500-208',
@@ -15,11 +15,10 @@ export const COMPANY = {
   ],
   website: 'https://reinkeat.com.br/',
   instagram: 'https://www.instagram.com/reinkeassistencia/',
-  whatsapp: '', // Informe apenas após confirmar o número oficial da empresa.
+  whatsapp: '5535988713429',
 };
 
-export const emailLink = ({ name = '', equipment = '', description = '' } = {}) => {
-  const subject = `Solicitação de atendimento — ${equipment || 'Equipamento odontológico'}`;
-  const body = `Olá, equipe Reinke!\n\nMeu nome: ${name}\nEquipamento: ${equipment}\nDescrição: ${description}\n\nAguardo orientações.\n`;
-  return `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+export const whatsappLink = ({ name = '', equipment = '', description = '' } = {}) => {
+  const message = `Olá! Vim pelo site e gostaria de falar sobre a Reinke.\n\nMeu nome: ${name}\nEquipamento: ${equipment}\nDescrição: ${description}`;
+  return `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(message)}`;
 };

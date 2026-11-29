@@ -3,9 +3,9 @@ import {
   ArrowUpRight, ArrowRight, ArrowDownRight, ChevronDown, Menu, X, Phone,
   Mail, MapPin, Clock3, MoveUpRight, Settings2, Wrench, ClipboardCheck,
   Armchair, Gauge, ScanLine, Microscope, Check, Plus, ArrowUp,
-  ExternalLink, Instagram, Send, ShieldCheck,
+  ExternalLink, Instagram, Send, ShieldCheck, MessageCircle,
 } from 'lucide-react';
-import { COMPANY, emailLink } from './config';
+import { COMPANY, whatsappLink } from './config';
 
 const asset = (name) => `/assets/${name}`;
 const NAV = [
@@ -225,7 +225,7 @@ function Contact() {
   const [form, setForm] = useState({ name: '', equipment: '', description: '' });
   const [done, setDone] = useState(false);
   const update = (key, val) => setForm((old) => ({ ...old, [key]: val }));
-  const submit = (e) => {e.preventDefault();setDone(true);window.location.href = emailLink(form);};
+  const submit = (e) => {e.preventDefault();setDone(true);window.open(whatsappLink(form), '_blank', 'noopener,noreferrer');};
   return <section className="contact-section" id="contato"><div className="container contact-layout">
     <div className="contact-content" data-reveal>
       <div className="eyebrow eyebrow-light"><span className="eyebrow-line"/> CONTATO / 06</div>
@@ -234,19 +234,21 @@ function Contact() {
       <a href={`tel:${COMPANY.phoneHref}`} className="big-phone"><Phone size={26}/>{COMPANY.phoneDisplay}<ArrowUpRight size={25}/></a>
       <div className="contact-facts">
         <div><Mail size={18}/><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
+        <div><MessageCircle size={18}/><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a></div>
+        <div><Instagram size={18}/><a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">@reinkeassistencia</a></div>
         <div><MapPin size={18}/><a href="https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Verano+da+Silva+101+Itajub%C3%A1+MG" target="_blank" rel="noopener noreferrer">{COMPANY.address}<br/>{COMPANY.city}</a></div>
         <div><Clock3 size={18}/><span>{COMPANY.hours.map((h) => <React.Fragment key={h}>{h}<br/></React.Fragment>)}</span></div>
       </div>
     </div>
     <div className="contact-form-wrap" data-reveal>
       <div className="form-head"><div><span>FALE COM A REINKE</span><h3>Descreva sua necessidade.</h3></div><ArrowUpRight size={30}/></div>
-      <p>Preencha os campos para preparar uma mensagem. Ao enviar, seu aplicativo de e-mail será aberto — nenhum dado é armazenado neste site.</p>
+      <p>Preencha os campos para preparar uma mensagem no WhatsApp. Nenhum dado é armazenado neste site.</p>
       <form onSubmit={submit}>
         <label htmlFor="client-name">Nome</label><input id="client-name" type="text" name="name" autoComplete="name" placeholder="Seu nome" required maxLength={100} value={form.name} onChange={(e) => update('name',e.target.value)}/>
         <label htmlFor="client-equipment">Equipamento</label><input id="client-equipment" type="text" name="equipment" placeholder="Ex.: cadeira odontológica" required maxLength={120} value={form.equipment} onChange={(e) => update('equipment',e.target.value)}/>
         <label htmlFor="client-description">O que está acontecendo?</label><textarea id="client-description" name="description" rows={4} placeholder="Descreva brevemente sua necessidade..." required maxLength={1600} value={form.description} onChange={(e) => update('description',e.target.value)}/>
-        <button className="btn btn-blue send-btn" type="submit">Preparar e-mail <Send size={18}/></button>
-        {done && <small className="form-note" role="status">Se o e-mail não abriu automaticamente, utilize o endereço informado ao lado.</small>}
+        <button className="btn btn-blue send-btn" type="submit">Enviar pelo WhatsApp <Send size={18}/></button>
+        {done && <small className="form-note" role="status">Se o WhatsApp não abriu automaticamente, use o link informado ao lado.</small>}
       </form>
     </div>
   </div></section>;
