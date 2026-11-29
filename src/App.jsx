@@ -139,7 +139,6 @@ function Hero() {
         <div className="hero-image-wrap"><img src={asset('hero-clinica.webp')} alt="Equipamento odontológico em um consultório" fetchPriority="high"/></div>
         <div className="hero-picture-label"><span>REINKE / 01</span><span>ENGENHARIA DE DETALHES</span></div>
         <div className="hero-orbit" aria-hidden="true" />
-        <div className="hero-floating"><span className="signal-icon"><span/><span/><span/></span><div><small>ATUAÇÃO TÉCNICA</small><strong>Consultórios odontológicos</strong></div><ArrowUpRight size={18}/></div>
       </div>
     </div>
     <div className="hero-edge">01 / EMPRESA</div>
