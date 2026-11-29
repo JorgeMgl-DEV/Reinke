@@ -18,7 +18,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 104px; }
-body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+body { margin: 0; max-width: 100%; overflow-x: clip; font-family: var(--font-body); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+main, section, header, footer { min-width: 0; }
 ::selection { background: #7ac7fa; color: #001629; }
 img { max-width: 100%; display: block; }
 a { text-decoration: none; color: inherit; }
@@ -237,7 +238,7 @@ h1,h2,h3,p { margin-top:0; }
   .contact-layout{gap:6%}
   .contact-form-wrap{padding:32px}
 }
-@media(max-width:720px){
+@media(max-width:820px){
   html{scroll-padding-top:82px}
   .container{width:calc(100% - 38px)}
   .top-strip{height:27px;padding:0 19px;font-size:8px}
@@ -316,6 +317,30 @@ h1,h2,h3,p { margin-top:0; }
   .contact-content h2{font-size:73px}
   .big-phone{font-size:37px}
   .footer-social a{font-size:11px}
+}
+@media(max-width:360px){
+  .container{width:calc(100% - 28px)}
+  .top-strip{padding-inline:14px}
+  .brand{width:122px}
+  .hero h1{font-size:58px}
+  .hero-actions .btn{width:100%}
+  .hero-bottom-data{justify-content:flex-start;gap:16px}
+  .hero-bottom-data strong{font-size:18px}
+  .intro-main h2{font-size:38px}
+  .section-head h2,.steps-header h2{font-size:50px}
+  .service-middle h3{font-size:44px}
+  .equipment-tabs{grid-template-columns:1fr}
+  .equipment-tab{border-right:0}
+  .equipment-detail{padding-inline:20px}
+  .equipment-detail h3{font-size:40px}
+  .editorial-panel h2{font-size:60px}
+  .contact-content h2{font-size:64px}
+  .big-phone{font-size:32px;gap:9px}
+  .contact-form-wrap{padding-inline:16px}
+  .footer-main{grid-template-columns:1fr}
+  .footer-main>div:first-child{grid-column:auto}
+  .footer-links{grid-template-columns:1fr 1fr}
+  .footer-bottom{letter-spacing:.06em}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
