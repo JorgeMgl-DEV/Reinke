@@ -1,263 +1,391 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  ArrowUpRight, ArrowRight, ArrowDownRight, ChevronDown, Menu, X, Phone,
-  Mail, MapPin, Clock3, MoveUpRight, Settings2, Wrench, ClipboardCheck,
-  Armchair, Gauge, ScanLine, Microscope, Check, Plus, ArrowUp,
-  ExternalLink, Instagram, Send, ShieldCheck, MessageCircle,
+  ArrowUpRight,
+  ClipboardCheck,
+  Instagram,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Phone,
+  ShoppingBag,
+  Settings2,
+  Wrench,
+  X,
 } from 'lucide-react';
 import { COMPANY, whatsappLink } from './config';
 
-const asset = (name) => `/assets/${name}`;
+const asset = (path) => `/assets/${path}`;
+
 const NAV = [
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Serviços', href: '#servicos' },
+  { label: 'Soluções', href: '#solucoes' },
   { label: 'Equipamentos', href: '#equipamentos' },
+  { label: 'Sobre', href: '#sobre' },
   { label: 'Contato', href: '#contato' },
 ];
+
 const SERVICES = [
   {
-    no: '01', title: 'Instalação', icon: Settings2,
-    desc: 'Atenção técnica desde a montagem e a integração dos equipamentos à estrutura do consultório.',
-    keyword: 'COMEÇO CERTO',
+    title: 'Instalação',
+    description: 'Montagem e integração de equipamentos à rotina do consultório.',
+    icon: Settings2,
   },
   {
-    no: '02', title: 'Manutenção', icon: ClipboardCheck,
-    desc: 'Serviços técnicos para acompanhar as condições de funcionamento dos equipamentos odontológicos.',
-    keyword: 'CUIDADO CONTÍNUO',
+    title: 'Manutenção',
+    description: 'Atenção técnica para os equipamentos odontológicos da sua clínica.',
+    icon: ClipboardCheck,
   },
   {
-    no: '03', title: 'Reparo', icon: Wrench,
-    desc: 'Assistência especializada para avaliação e reparo de equipamentos que apresentam problemas.',
-    keyword: 'ATENÇÃO AO DETALHE',
+    title: 'Reparo',
+    description: 'Avaliação e reparo de equipamentos que precisam de assistência.',
+    icon: Wrench,
+  },
+  {
+    title: 'Comercialização',
+    description: 'Equipamentos odontológicos para apoiar a estrutura da sua clínica.',
+    icon: ShoppingBag,
   },
 ];
-const CATEGORIES = [
-  {
-    label: 'Consultório', index: '01', icon: Armchair,
-    title: 'A estrutura central do atendimento.',
-    description: 'Equipamentos essenciais à rotina clínica, com particularidades de instalação, funcionamento e manutenção.',
-    examples: ['Cadeiras odontológicas', 'Equipos', 'Refletores', 'Mochos'],
-    image: 'hero-clinica.webp',
-  },
-  {
-    label: 'Ar e sucção', index: '02', icon: Gauge,
-    title: 'Sistemas que trabalham nos bastidores.',
-    description: 'Infraestrutura pneumática e de sucção utilizada em diferentes etapas dos procedimentos odontológicos.',
-    examples: ['Compressores', 'Bombas de vácuo'],
-    image: 'tecnologia-clinica.webp',
-  },
-  {
-    label: 'Esterilização', index: '03', icon: ShieldCheck,
-    title: 'Tecnologia essencial ao processamento.',
-    description: 'Assistência técnica para equipamentos empregados no processamento de instrumentais odontológicos.',
-    examples: ['Autoclaves'],
-    image: 'hero-clinica.webp',
-  },
-  {
-    label: 'Peças de mão', index: '04', icon: Wrench,
-    title: 'Precisão nos instrumentos rotatórios.',
-    description: 'Componentes que exigem atenção às particularidades de cada modelo e fabricante.',
-    examples: ['Alta rotação', 'Contra-ângulos', 'Micromotores', 'Peças retas'],
-    image: 'fotopolimerizador.webp',
-  },
-  {
-    label: 'Tecnologia e imagem', index: '05', icon: ScanLine,
-    title: 'Equipamentos para diferentes aplicações.',
-    description: 'Soluções técnicas para dispositivos de iluminação, profilaxia e diagnóstico por imagem.',
-    examples: ['Fotopolimerizadores', 'Equipamentos de profilaxia', 'Raios-X periapicais e panorâmicos', 'Negatoscópios', 'Amalgamadores'],
-    image: 'fotopolimerizador.webp',
-  },
+
+const EQUIPMENT = [
+  { name: 'Autoclaves', image: 'autoclave.webp' },
+  { name: 'Raios-X', image: 'raio-x.webp' },
+  { name: 'Compressores', image: 'compressor.webp' },
+  { name: 'Peças de mão', image: 'pecas-de-mao.webp' },
+  { name: 'Bombas de vácuo', image: 'bomba-de-vacuo.webp' },
+  { name: 'Cadeiras odontológicas', image: 'cadeira-odontologica.webp' },
 ];
 
 function useReveal() {
   useEffect(() => {
     const nodes = document.querySelectorAll('[data-reveal]');
-    if (!('IntersectionObserver' in window)) {
-      nodes.forEach((n) => n.classList.add('is-visible')); return;
-    }
-    const obs = new IntersectionObserver((entries) => {
+    if (!('IntersectionObserver' in window)) return;
+
+    document.documentElement.classList.add('reveal-ready');
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) { target.classList.add('is-visible'); obs.unobserve(target); }
+        if (isIntersecting) {
+          target.classList.add('is-visible');
+          observer.unobserve(target);
+        }
       });
-    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.08 });
-    nodes.forEach((node) => obs.observe(node));
-    return () => obs.disconnect();
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('reveal-ready');
+    };
   }, []);
 }
 
 function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  useEffect(() => {
-    if (!open) return;
-    const onEscape = (ev) => ev.key === 'Escape' && setOpen(false);
-    document.addEventListener('keydown', onEscape);
-    return () => document.removeEventListener('keydown', onEscape);
-  }, [open]);
-  return <>
-    <div className="top-strip"><span>SUPORTE TÉCNICO PARA A ODONTOLOGIA</span><span>ITAJUBÁ · MINAS GERAIS</span></div>
-    <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="site-header">
       <div className="container header-inner">
-        <a href="#inicio" className="brand" aria-label="Reinke — início" onClick={() => setOpen(false)}>
-          <img src={asset('reinke-logo.png')} alt="Reinke Assistência Técnica Especializada" />
+        <a className="brand" href="#inicio" aria-label="Reinke — início" onClick={closeMenu}>
+          <img src={asset('reinke-logo.png')} alt="Reinke" />
+          <span>Assistência Técnica Odontológica</span>
         </a>
         <nav className="desktop-nav" aria-label="Navegação principal">
-          {NAV.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
+          {NAV.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </nav>
-        <a href="#contato" className="btn btn-blue desktop-cta">Solicitar atendimento <ArrowUpRight size={16}/></a>
-        <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <a className="btn btn-outline desktop-cta" href="#contato">Orçamento <ArrowUpRight size={16} /></a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={23} /> : <Menu size={23} />}
+        </button>
+      </div>
+      <div className={`mobile-menu${menuOpen ? ' is-open' : ''}`} id="mobile-menu" hidden={!menuOpen}>
+        <nav aria-label="Navegação móvel">
+          {NAV.map(({ label, href }) => (
+            <a href={href} key={href} onClick={closeMenu}>{label}<ArrowUpRight size={18} /></a>
+          ))}
+          <a className="mobile-quote" href="#contato" onClick={closeMenu}>Solicitar orçamento</a>
+        </nav>
       </div>
     </header>
-    {open && <div className="mobile-menu" id="mobile-menu"><nav aria-label="Navegação móvel">{NAV.map((i) => <a href={i.href} key={i.href} onClick={() => setOpen(false)}>{i.label}<ArrowUpRight size={20}/></a>)}<a href={`tel:${COMPANY.phoneHref}`} className="mobile-call" onClick={() => setOpen(false)}><Phone size={18}/> Ligar para a Reinke</a></nav></div>}
-  </>;
+  );
 }
 
 function Hero() {
-  return <section id="inicio" className="hero">
-    <div className="hero-grid" aria-hidden="true" />
-    <div className="container hero-layout">
-      <div className="hero-content">
-        <div className="eyebrow eyebrow-light"><span className="eyebrow-line"/>ASSISTÊNCIA TÉCNICA ESPECIALIZADA</div>
-        <h1>TECNOLOGIA<br/>QUE EXIGE<br/><em>PRECISÃO<span className="hero-dot">.</span></em></h1>
-        <p>Instalação, manutenção e reparo de equipamentos odontológicos. Conhecimento técnico aplicado às necessidades do consultório.</p>
-        <div className="hero-actions">
-          <a className="btn btn-white" href="#servicos">Conheça nossos serviços <ArrowUpRight size={19}/></a>
-          <a className="text-link hero-link" href="#contato">Entrar em contato <ArrowRight size={17}/></a>
+  return (
+    <section className="hero" id="inicio" aria-labelledby="hero-title">
+      <div className="container hero-layout">
+        <div className="hero-content">
+          <span className="eyebrow">ASSISTÊNCIA TÉCNICA ODONTOLÓGICA</span>
+          <h1 id="hero-title">
+            <span>SUA CLÍNICA</span>
+            <span>NÃO PODE</span>
+            <em>Parar.</em>
+          </h1>
+          <p>Manutenção, instalação e comercialização de equipamentos odontológicos.</p>
+          <a className="btn btn-primary hero-cta" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            Solicitar atendimento <ArrowUpRight size={18} />
+          </a>
+          <div className="hero-note">
+            <span aria-hidden="true" />
+            <span>D E S D E&nbsp; 1 9 8 7</span>
+          </div>
         </div>
-        <div className="hero-bottom-data" aria-label="Informações da empresa">
-          <div><span>DESDE</span><strong>1987</strong></div>
-          <div className="hero-stat-divider" />
-          <div><span>BASE EM</span><strong>ITAJUBÁ / MG</strong></div>
-        </div>
-      </div>
-      <div className="hero-visual" aria-label="Equipamento odontológico em ambiente clínico">
-        <div className="hero-image-wrap"><img src={asset('hero-clinica.webp')} alt="Equipamento odontológico em um consultório" fetchPriority="high"/></div>
-        <div className="hero-picture-label"><span>REINKE / 01</span><span>ENGENHARIA DE DETALHES</span></div>
-        <div className="hero-orbit" aria-hidden="true" />
-      </div>
-    </div>
-    <div className="hero-edge">01 / EMPRESA</div>
-  </section>;
-}
-
-function Intro() {
-  return <section className="intro-section" id="sobre">
-    <div className="container intro-layout">
-      <div className="section-label" data-reveal><span className="tiny-sq" /> QUEM SOMOS <span className="label-number">/ 01</span></div>
-      <div className="intro-main" data-reveal>
-        <h2>UMA ROTINA CLÍNICA TEM MUITOS DETALHES.<br/><span>A PARTE TÉCNICA É UM DELES.</span></h2>
-        <div className="intro-foot"><p>A Reinke atua com assistência técnica em equipamentos odontológicos desde outubro de 1987. Uma trajetória ligada ao conhecimento, à dedicação e ao trabalho transparente.</p><a className="inline-action" href="#equipamentos">Explore os equipamentos <ArrowUpRight size={18}/></a></div>
-      </div>
-    </div>
-  </section>;
-}
-
-function Services() {
-  return <section className="services section-pad" id="servicos">
-    <div className="container">
-      <div className="section-head" data-reveal>
-        <div><div className="eyebrow"><span className="eyebrow-line"/> NOSSA ATUAÇÃO / 02</div><h2>DO PRIMEIRO<br/>AJUSTE AO <span>PRÓXIMO PASSO.</span></h2></div>
-        <p>Três frentes de atuação para diferentes necessidades dos equipamentos da sua clínica.</p>
-      </div>
-      <div className="service-grid">
-        {SERVICES.map(({ no, title, icon: Icon, desc, keyword }) => <article key={no} className="service-card" data-reveal>
-          <div className="service-top"><span>{no} / SERVIÇOS</span><Icon size={29} strokeWidth={1.5}/></div>
-          <div className="service-middle"><h3>{title}</h3><p>{desc}</p></div>
-          <div className="service-footer"><span>{keyword}</span><ArrowUpRight size={22}/></div>
-        </article>)}
-      </div>
-    </div>
-  </section>;
-}
-
-function Equipments() {
-  const [active, setActive] = useState(0);
-  const c = CATEGORIES[active]; const Icon = c.icon;
-  return <section className="equipment-section section-pad" id="equipamentos">
-    <div className="container">
-      <div className="section-head equipment-head" data-reveal>
-        <div><div className="eyebrow"><span className="eyebrow-line"/> UNIVERSO ODONTOLÓGICO / 03</div><h2>EQUIPAMENTOS<br/><span>SÃO NOSSO ASSUNTO.</span></h2></div>
-        <p>Conheça as categorias de equipamentos contempladas pelos serviços informados pela Reinke.</p>
-      </div>
-      <div className="equipment-board" data-reveal>
-        <div className="equipment-tabs" role="tablist" aria-label="Categorias de equipamentos">
-          {CATEGORIES.map(({ label, index, icon: TabIcon }, i) => <button key={label} type="button" role="tab" id={`category-tab-${i}`} aria-selected={i===active} aria-controls="category-panel" className={`equipment-tab ${i===active ? 'active' : ''}`} onClick={() => setActive(i)}>
-            <span className="equipment-tab-index">{index}</span><TabIcon size={22} strokeWidth={1.6}/><span>{label}</span><ArrowUpRight className="equipment-tab-arrow" size={20}/>
-          </button>)}
-        </div>
-        <div className="equipment-detail" id="category-panel" role="tabpanel" aria-labelledby={`category-tab-${active}`} key={active}>
-          <div className="equipment-detail-top"><span className="mono">CATEGORIA / {c.index}</span><Icon size={30} strokeWidth={1.4}/></div>
-          <h3>{c.title}</h3><p>{c.description}</p>
-          <div className="equipment-chip-grid">{c.examples.map((x) => <span key={x}><Check size={15}/>{x}</span>)}</div>
-          <img src={asset(c.image)} alt={active===4 ? 'Fotopolimerizador odontológico' : 'Representação de tecnologia e equipamentos odontológicos'} loading="lazy" className="equipment-detail-photo"/>
+        <div className="hero-visual">
+          <img
+            src={asset('imagens/autoclave-hero.webp')}
+            alt="Imagem ilustrativa de uma autoclave odontológica"
+            fetchPriority="high"
+            width="900"
+            height="650"
+          />
         </div>
       </div>
-    </div>
-  </section>;
+    </section>
+  );
 }
 
-function Editorial() {
-  return <section className="editorial-section" aria-label="Compromisso técnico">
-    <div className="editorial-image" role="img" aria-label="Equipamento odontológico em destaque" />
-    <div className="editorial-panel"><div className="eyebrow eyebrow-light"><span className="eyebrow-line"/> VISÃO TÉCNICA / 04</div><h2>POR TRÁS DO<br/>EQUIPAMENTO,<br/><em>EXISTE UM<br/>SISTEMA.</em></h2><p>Do compressor ao equipamento de imagem, cada tecnologia tem suas especificidades. Por isso, a assistência técnica exige atenção aos detalhes de cada aplicação.</p><a href="#contato" className="btn btn-outline-light">Falar com a equipe <ArrowUpRight size={18}/></a></div>
-  </section>;
+function Solutions() {
+  return (
+    <section className="solutions section-space" id="solucoes" aria-labelledby="solutions-title">
+      <div className="container">
+        <div className="section-heading" data-reveal>
+          <span className="eyebrow">NOSSA ATUAÇÃO</span>
+          <h2 id="solutions-title">Cuidado técnico para<br />a rotina da sua clínica.</h2>
+        </div>
+        <div className="service-list">
+          {SERVICES.map(({ title, description, icon: Icon }, index) => (
+            <article className="service-item" key={title} data-reveal>
+              <span className="service-number">0{index + 1}</span>
+              <Icon className="service-icon" size={23} strokeWidth={1.5} aria-hidden="true" />
+              <div className="service-copy">
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+              <a
+                className="service-link"
+                href={whatsappLink({ description: `Gostaria de informações sobre ${title.toLowerCase()} de equipamentos odontológicos.` })}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Solicitar informações sobre ${title.toLowerCase()}`}
+              >
+                <ArrowUpRight size={19} />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-function Steps() {
-  return <section className="steps-section section-pad"><div className="container">
-    <div className="steps-header" data-reveal><div className="eyebrow"><span className="eyebrow-line"/> ANTES DE ENTRAR EM CONTATO / 05</div><h2>UM BOM ATENDIMENTO<br/><span>COMEÇA COM INFORMAÇÃO.</span></h2><p>Alguns detalhes ajudam a explicar o que está acontecendo com seu equipamento.</p></div>
-    <div className="steps-grid" data-reveal>
-      {[
-        {no:'01',title:'Identifique',desc:'Tenha em mãos o tipo e, se possível, o modelo do equipamento.'},
-        {no:'02',title:'Descreva',desc:'Conte o que aconteceu e quais comportamentos foram observados.'},
-        {no:'03',title:'Converse',desc:'Entre em contato para receber orientações sobre o atendimento.'},
-      ].map((x) => <article className="step" key={x.no}><span>{x.no}</span><div className="step-line"/><h3>{x.title}</h3><p>{x.desc}</p></article>)}
-    </div>
-  </div></section>;
+function Equipment() {
+  return (
+    <section className="equipment section-space" id="equipamentos" aria-labelledby="equipment-title">
+      <div className="container">
+        <div className="equipment-heading" data-reveal>
+          <div>
+            <span className="eyebrow">EQUIPAMENTOS</span>
+            <h2 id="equipment-title">Tecnologia que<br />mantém sua clínica em movimento.</h2>
+          </div>
+          <p>Conheça algumas das categorias atendidas pela Reinke. Fale com a equipe para saber mais.</p>
+        </div>
+        <div className="equipment-grid">
+          {EQUIPMENT.map(({ name, image }) => (
+            <article className="equipment-item" key={name} data-reveal>
+              <a
+                className="equipment-image"
+                href={whatsappLink({ description: `Gostaria de informações sobre ${name.toLowerCase()}.` })}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Consultar sobre ${name}`}
+              >
+                <img src={asset(`equipamentos/${image}`)} alt={`Imagem ilustrativa: ${name}`} loading="lazy" width="600" height="420" />
+                <span aria-hidden="true"><ArrowUpRight size={19} /></span>
+              </a>
+              <h3>{name}</h3>
+            </article>
+          ))}
+        </div>
+        <p className="equipment-note">Imagens ilustrativas; os modelos não representam necessariamente os equipamentos comercializados.</p>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="about section-space" id="sobre" aria-labelledby="about-title">
+      <div className="container about-layout">
+        <div className="about-image" data-reveal>
+          <img
+            src={asset('imagens/assistencia-tecnica.webp')}
+            alt="Imagem ilustrativa de assistência técnica em equipamento odontológico"
+            loading="lazy"
+            width="900"
+            height="680"
+          />
+        </div>
+        <div className="about-copy" data-reveal>
+          <span className="eyebrow">SOBRE A REINKE</span>
+          <h2 id="about-title">Tradição e<br />experiência<span>.</span></h2>
+          <p className="about-since">desde 1987.</p>
+          <p>Assistência técnica em equipamentos odontológicos com atuação em Itajubá. Uma trajetória construída com dedicação e conhecimento técnico.</p>
+          <a className="text-link" href="#contato">Conheça a Reinke <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RequestForm() {
+  const [form, setForm] = useState({ name: '', equipment: '', description: '' });
+  const [fallbackUrl, setFallbackUrl] = useState('');
+
+  const update = (field, value) => {
+    setForm((current) => ({ ...current, [field]: value }));
+  };
+
+  const submit = (event) => {
+    event.preventDefault();
+    const url = whatsappLink(form);
+    setFallbackUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <section className="request-form section-space" aria-labelledby="request-title">
+      <div className="container request-layout">
+        <div className="request-copy" data-reveal>
+          <span className="eyebrow">FALE SOBRE SUA NECESSIDADE</span>
+          <h2 id="request-title">Conte à equipe<br />o que sua clínica precisa.</h2>
+          <p>O formulário prepara uma mensagem no WhatsApp. Nenhuma informação é enviada ou armazenada por este site.</p>
+        </div>
+        <form className="request-fields" onSubmit={submit} data-reveal>
+          <label htmlFor="request-name">Seu nome <span>(opcional)</span></label>
+          <input
+            id="request-name"
+            autoComplete="name"
+            maxLength={100}
+            value={form.name}
+            onChange={(event) => update('name', event.target.value)}
+          />
+          <label htmlFor="request-equipment">Equipamento</label>
+          <input
+            id="request-equipment"
+            name="equipment"
+            autoComplete="off"
+            placeholder="Ex.: cadeira odontológica"
+            maxLength={120}
+            required
+            value={form.equipment}
+            onChange={(event) => update('equipment', event.target.value)}
+          />
+          <label htmlFor="request-description">Como podemos ajudar?</label>
+          <textarea
+            id="request-description"
+            name="description"
+            rows={3}
+            maxLength={1600}
+            placeholder="Descreva brevemente sua necessidade."
+            required
+            value={form.description}
+            onChange={(event) => update('description', event.target.value)}
+          />
+          <button className="btn btn-primary request-submit" type="submit">
+            Preparar mensagem no WhatsApp <ArrowUpRight size={17} />
+          </button>
+          {fallbackUrl && (
+            <p className="form-status" role="status">
+              Se o WhatsApp não abriu, <a href={fallbackUrl} target="_blank" rel="noopener noreferrer">abra a mensagem preparada</a>.
+            </p>
+          )}
+        </form>
+      </div>
+    </section>
+  );
 }
 
 function Contact() {
-  const [form, setForm] = useState({ name: '', equipment: '', description: '' });
-  const [done, setDone] = useState(false);
-  const update = (key, val) => setForm((old) => ({ ...old, [key]: val }));
-  const submit = (e) => {e.preventDefault();setDone(true);window.open(whatsappLink(form), '_blank', 'noopener,noreferrer');};
-  return <section className="contact-section" id="contato"><div className="container contact-layout">
-    <div className="contact-content" data-reveal>
-      <div className="eyebrow eyebrow-light"><span className="eyebrow-line"/> CONTATO / 06</div>
-      <h2>O PRÓXIMO<br/><em>PASSO É</em><br/>CONVERSAR.</h2>
-      <p>Tem uma necessidade técnica no seu consultório? Entre em contato com a Reinke.</p>
-      <a href={`tel:${COMPANY.phoneHref}`} className="big-phone"><Phone size={26}/>{COMPANY.phoneDisplay}<ArrowUpRight size={25}/></a>
-      <div className="contact-facts">
-        <div><Mail size={18}/><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
-        <div><MessageCircle size={18}/><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a></div>
-        <div><Instagram size={18}/><a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">@reinkeassistencia</a></div>
-        <div><MapPin size={18}/><a href="https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Verano+da+Silva+101+Itajub%C3%A1+MG" target="_blank" rel="noopener noreferrer">{COMPANY.address}<br/>{COMPANY.city}</a></div>
-        <div><Clock3 size={18}/><span>{COMPANY.hours.map((h) => <React.Fragment key={h}>{h}<br/></React.Fragment>)}</span></div>
+  return (
+    <section className="contact" id="contato" aria-labelledby="contact-title">
+      <div className="container contact-inner" data-reveal>
+        <div>
+          <span className="eyebrow eyebrow-light">FALE COM A NOSSA EQUIPE</span>
+          <h2 id="contact-title">SOLICITE<br />UM ORÇAMENTO.</h2>
+          <p>Fale com nossa equipe e encontre a melhor solução para sua clínica.</p>
+        </div>
+        <a className="btn btn-white" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          Entrar em contato pelo WhatsApp <ArrowUpRight size={18} />
+        </a>
       </div>
-    </div>
-    <div className="contact-form-wrap" data-reveal>
-      <div className="form-head"><div><span>FALE COM A REINKE</span><h3>Descreva sua necessidade.</h3></div><ArrowUpRight size={30}/></div>
-      <p>Preencha os campos para preparar uma mensagem no WhatsApp. Nenhum dado é armazenado neste site.</p>
-      <form onSubmit={submit}>
-        <label htmlFor="client-name">Nome</label><input id="client-name" type="text" name="name" autoComplete="name" placeholder="Seu nome" required maxLength={100} value={form.name} onChange={(e) => update('name',e.target.value)}/>
-        <label htmlFor="client-equipment">Equipamento</label><input id="client-equipment" type="text" name="equipment" placeholder="Ex.: cadeira odontológica" required maxLength={120} value={form.equipment} onChange={(e) => update('equipment',e.target.value)}/>
-        <label htmlFor="client-description">O que está acontecendo?</label><textarea id="client-description" name="description" rows={4} placeholder="Descreva brevemente sua necessidade..." required maxLength={1600} value={form.description} onChange={(e) => update('description',e.target.value)}/>
-        <button className="btn btn-blue send-btn" type="submit">Enviar pelo WhatsApp <Send size={18}/></button>
-        {done && <small className="form-note" role="status">Se o WhatsApp não abriu automaticamente, use o link informado ao lado.</small>}
-      </form>
-    </div>
-  </div></section>;
+    </section>
+  );
 }
 
 function Footer() {
-  const [showTop, setShowTop] = useState(false);
-  useEffect(() => {const f=()=>setShowTop(window.scrollY>600);window.addEventListener('scroll',f,{passive:true});return ()=>window.removeEventListener('scroll',f)}, []);
-  return <footer className="footer"><div className="container"><div className="footer-main"><div><img src={asset('reinke-logo.png')} alt="Reinke" className="footer-logo"/><p>Assistência técnica especializada em equipamentos odontológicos.</p></div><div className="footer-links"><a href="#sobre">Empresa</a><a href="#servicos">Serviços</a><a href="#equipamentos">Equipamentos</a><a href="#contato">Contato</a></div><div className="footer-social"><span>ACOMPANHE A REINKE</span><a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram Reinke"><Instagram size={22}/> Instagram <ArrowUpRight size={15}/></a><a href={COMPANY.website} target="_blank" rel="noopener noreferrer"><ExternalLink size={19}/> Site institucional atual <ArrowUpRight size={15}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} REINKE ASSISTÊNCIA TÉCNICA</span><span>ITAJUBÁ · MINAS GERAIS</span></div></div>{showTop && <a className="back-top" href="#inicio" aria-label="Voltar ao início"><ArrowUp size={20}/></a>}</footer>;
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <a href="#inicio" aria-label="Reinke — voltar ao início">
+              <img src={asset('reinke-logo.png')} alt="Reinke" loading="lazy" />
+            </a>
+            <p>Assistência Técnica Odontológica</p>
+          </div>
+          <div className="footer-contact">
+            <span className="footer-label">CONTATO</span>
+            <a href={`tel:${COMPANY.phoneHref}`}><Phone size={16} />{COMPANY.phoneDisplay}</a>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />WhatsApp</a>
+            <a href={`mailto:${COMPANY.email}`}><Mail size={16} />{COMPANY.email}</a>
+            <span className="footer-address"><MapPin size={16} /><span>{COMPANY.address}<br />{COMPANY.city}</span></span>
+          </div>
+          <div className="footer-navigation">
+            <span className="footer-label">NAVEGAÇÃO</span>
+            {NAV.map(({ label, href }) => <a href={href} key={href}>{label}</a>)}
+            <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer"><Instagram size={16} />Instagram</a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Reinke Assistência Técnica</span>
+          <span>Itajubá · Minas Gerais</span>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
-export default function App(){useReveal();return <><Header/><main><Hero/><Intro/><Services/><Equipments/><Editorial/><Steps/><Contact/></main><Footer/></>}
+export default function App() {
+  useReveal();
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Solutions />
+        <Equipment />
+        <About />
+        <RequestForm />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}

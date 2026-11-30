@@ -19,6 +19,14 @@ export const COMPANY = {
 };
 
 export const whatsappLink = ({ name = '', equipment = '', description = '' } = {}) => {
-  const message = `Olá! Vim pelo site e gostaria de falar sobre a Reinke.\n\nMeu nome: ${name}\nEquipamento: ${equipment}\nDescrição: ${description}`;
+  const details = [
+    ['Meu nome', name],
+    ['Equipamento', equipment],
+    ['Descrição', description],
+  ]
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value}`)
+    .join('\n');
+  const message = `Olá! Vim pelo site da Reinke e gostaria de falar sobre assistência técnica odontológica.${details ? `\n\n${details}` : ''}`;
   return `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(message)}`;
 };
