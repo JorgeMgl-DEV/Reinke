@@ -408,6 +408,27 @@ a:focus-visible, button:focus-visible {
   .equipment-heading { align-items: flex-start; }
   .about-layout { gap: 55px; }
 }
+@media (min-width: 761px) {
+  .eyebrow { font-size: 11px; }
+  .brand span { font-size: 11px; }
+  .btn { font-size: 13px; }
+  .hero-note { font-size: 11px; }
+  .service-number { font-size: 11px; }
+  .service-copy p { font-size: 14px; }
+  .equipment-heading > p { font-size: 15px; }
+  .equipment-note { font-size: 12px; }
+  .about-copy > p:not(.about-since) { font-size: 15px; }
+  .text-link { font-size: 13px; }
+  .request-copy p { font-size: 14px; }
+  .request-fields label { font-size: 12px; }
+  .request-fields input, .request-fields textarea { font-size: 14px; }
+  .form-status { font-size: 13px; }
+  .contact p { font-size: 15px; }
+  .footer-brand p { font-size: 13px; }
+  .footer-label { font-size: 10px; }
+  .footer-contact > a, .footer-contact .footer-address, .footer-navigation > a { font-size: 12px; }
+  .footer-bottom { font-size: 11px; }
+}
 @media (max-width: 760px) {
   html { scroll-padding-top: 72px; }
   .container { width: calc(100% - 40px); }
